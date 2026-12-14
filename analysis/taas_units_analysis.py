@@ -13,6 +13,8 @@ Outputs (analysis/output/taas/):
   units_summary.csv              median over the six deployment x regime combinations
   units_same_total_tokens.csv    pairs of pure profiles with total tokens within 10% and their capacity ratio
   units_fitted_weights.csv       fitted output-token weight per deployment and regime (input token = 1)
+  units_corner_pair.csv          profiles 1-100_600-1000 and 600-1000_1-100 (same range of total tokens, 601-1,100):
+                                 mean tokens, maximum throughput (and replicates) and ratios, per deployment and regime
 
 Idea. If a counting unit u measured how much capacity a request consumes, the capacity of the deployment expressed
 in u per minute, K_u(W) = T(W) * u(W), would be the same for every workload W, and a single limit in u per minute
@@ -22,8 +24,11 @@ in u per minute, K_u(W) = T(W) * u(W), would be the same for every workload W, a
   util_safe  median share of capacity used under the safe limit L = min K (never overloads any workload), in %
   over10     share of workloads overloaded by more than 10% under the limit L = median K, in %
   over_max   worst overload factor under L = median K
-Tokens are the means actually processed by the model (AVG_TOKENS_PER_REQUEST = input + output,
-AVG_TOKENS_PER_RESPONSE = output), median over the TRUE iterations of a search. T of a pure profile is the geometric
+Tokens per request are the means recorded by the load generator (AVG_TOKENS_PER_REQUEST = input + output,
+AVG_TOKENS_PER_RESPONSE = output), median over the TRUE iterations of a search. Input tokens are the GPT-2 token
+count of the prompt (field gpt2_token_count of the request file, the count used to assign prompts to input intervals;
+the same for every model); output tokens are the tokens generated as reported by vLLM (model tokenizer)
+(MoST-US/MoST-experiment-environment: fmperf/loadgen/run.py, requests/convert_to_csv.py, generate_requests.py). T of a pure profile is the geometric
 mean of its replicates (as in taas_rq_analysis.py); T of a mixture parameterisation is the median of its runs.
 CU: mean capacity units per request under the additive model, c = T_max / T for pure profiles (exact by construction)
 and Sigma / H for mixtures (H = harmonic prediction). Fitted weights and CU use only the pure profiles, so the
@@ -159,11 +164,29 @@ def main():
     pairs = pd.DataFrame(pairs)
     pairs.to_csv(OUT / "units_same_total_tokens.csv", index=False)
 
+    # The two off-diagonal corner profiles span the same range of total tokens by construction (601-1,100)
+    A, Bp = "1-100_600-1000", "600-1000_1-100"
+    pu = pd.read_csv(OUT / "pure_units.csv")
+    reps = pu.groupby(["model", "kind", "IDENTIFIER"])["lt"].agg(lambda x: " ".join(str(int(v)) for v in x))
+    Pi = P.set_index(["model", "kind", "IDENTIFIER"])
+    corner = []
+    for mo, k in sorted({(a, b) for a, b, _ in Pi.index}):
+        ra, rb = Pi.loc[(mo, k, A)], Pi.loc[(mo, k, Bp)]
+        corner.append(dict(model=mo, kind=k,
+                           a_in=ra["in"], a_out=ra["out"], a_T=ra["T"], a_reps=reps[(mo, k, A)],
+                           b_in=rb["in"], b_out=rb["out"], b_T=rb["T"], b_reps=reps[(mo, k, Bp)],
+                           T_ratio=rb["T"] / ra["T"],
+                           tpm_ratio=rb["T"] * (rb["in"] + rb["out"]) / (ra["T"] * (ra["in"] + ra["out"]))))
+    corner = pd.DataFrame(corner)
+    corner.to_csv(OUT / "units_corner_pair.csv", index=False)
+
     pd.set_option("display.width", 250)
     print("Fitted output-token weight (input = 1):", {f"{a}/{b}": round(v, 1) for (a, b), v in B.items()})
     for scope in ["pure", "mix"]:
         print(f"\n== {scope}: median over the six deployment x regime combinations ==")
         print(S[S.scope == scope].set_index("unit").reindex(UNITS).drop(columns="scope").round(2))
+    print("\nCorner pair (same range of total tokens):")
+    print(corner.round(2).to_string(index=False))
     print(f"\nPure profiles with total tokens within 10%: {len(pairs)} pairs; capacity ratio median "
           f"{pairs.ratio.median():.2f}, max {pairs.ratio.max():.2f}")
 
