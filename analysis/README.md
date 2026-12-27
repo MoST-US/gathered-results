@@ -51,6 +51,8 @@ analysis/
 ├── additivity_analysis.py      # data loading, frequentist and Bayesian additivity analysis
 ├── burst_analysis.py           # burst factor B = MIT/MST (frequentist and Bayesian)
 ├── taas_rq_analysis.py         # TAAS article: RQ1 repeatability, RQ2 transfer, RQ3 request-count baseline
+├── taas_token_costs.py         # TAAS article: output-token and affine baselines of RQ3
+├── brackets.py                 # upper bound of a search, rebuilt with the two-failure rule of MoST
 ├── latex_export.py             # macros, tables, figures, draft section for the paper
 ├── build_report.py             # statistical report (HTML, interactive)
 ├── build_animations.py         # didactic animations (HTML, English and Spanish)
@@ -77,6 +79,7 @@ python analysis/run_all.py                # full pipeline, ~15-30 min on 4 cores
 python analysis/run_all.py --skip-bayes   # frequentist part only, a few minutes
 python analysis/run_all.py --reuse        # rebuild LaTeX assets and site from analysis/output
 python analysis/taas_rq_analysis.py       # TAAS RQ1/RQ2 tables and request-count baseline -> analysis/output/taas/ (needs mix_frequentist.csv)
+python analysis/taas_token_costs.py       # TAAS token-cost baselines -> analysis/output/taas/ (needs output/units.pkl)
 ```
 
 On Windows, create the virtual environment in a short path (for example `C:\venvs\scale`): pip fails
@@ -90,6 +93,10 @@ diagnostics are written to `output/run.log` and `output/results.json` (`bayes.di
 
 - Each MoST search run (cell or mix, one experiment folder) is a unit; its capacity is latent and
   observed only through pass/fail verdicts at the probed rates.
+- **Final bracket**: the upper bound of a search is the last rate that failed twice in a row, as in the MoST
+  algorithm. It is rebuilt from the verdicts (`brackets.py`) because the exported `SMALLEST_FALSE` keeps
+  unconfirmed failures in the sustainable searches of pure classes. The Bayesian models use the verdicts
+  directly and do not depend on it.
 - **Repeated runs** of a design are kept and modelled as runs nested in designs (design effect plus
   run effect); frequentist tests take the design as the unit.
 - **Exact copies**: 114 mix folders are byte-identical copies of another run (same iteration

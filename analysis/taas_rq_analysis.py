@@ -8,13 +8,14 @@ Inputs:
   MIT_MST_results/            pure-profile MoST runs (merged with MergeAllCsv)
   analysis/output/mix_frequentist.csv   mixture runs (produced by additivity_analysis.py / run_all.py)
 Outputs (analysis/output/taas/):
-  pure_units.csv              one row per pure MoST search: final LARGEST_TRUE, SMALLEST_FALSE, bracket width
+  pure_units.csv              one row per pure MoST search: final m (lt), M (sf), bracket width; sf_exported = SMALLEST_FALSE
   rq1_repeatability.csv       per model and regime: replicate agreement (Table tab:rq1)
   rq2_transfer.csv            per regime and model pair: order and magnitude transfer (Table tab:rq2)
   rq3_request_count.csv       per model and regime: request-count vs CU errors on mixtures (Table tab:rq3)
 
 Definitions:
-  T_k(p) of a search is the LARGEST_TRUE of its last iteration; the final bracket width is (SF-LT)/SF.
+  T_k(p) of a search is the LARGEST_TRUE of its last iteration, m. M is rebuilt from the verdicts with the
+  two-failure rule of MoST (brackets.py), not read from SMALLEST_FALSE. The final bracket width is (M-m)/M.
   The per-profile T_k(p) used for RQ2 is the geometric mean of the replicates.
   Composition error eps = T_obs / T_pred - 1. CU prediction = harmonic law (column H of
   mix_frequentist.csv); request-count prediction = request-weighted arithmetic mean (column A).
@@ -25,6 +26,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from brackets import confirmed_upper_bound
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "analysis" / "output" / "taas"
@@ -48,11 +51,13 @@ def load_pure():
     d["model"] = d.RESULTS_SOURCE.map(MODELS)
     d["kind"] = d.EXPERIMENT_NAME.str.extract(r"Experiment_(M[IS]T)")[0]
     d = d.dropna(subset=["model", "kind"]).sort_values(["RESULTS_SOURCE", "EXPERIMENT_NAME", "IDENTIFIER", "DATE"])
+    d["ok"] = d.EVALUATION.astype(str).str.lower() == "true"
+    search = d.groupby(["model", "kind", "EXPERIMENT_NAME", "IDENTIFIER"])
     u = (
-        d.groupby(["model", "kind", "EXPERIMENT_NAME", "IDENTIFIER"])
+        search
         .agg(
             lt=("LARGEST_TRUE", "last"),
-            sf=("SMALLEST_FALSE", "last"),
+            sf_exported=("SMALLEST_FALSE", "last"),
             n=("REQ_MIN", "size"),
             fin=("FINISHED", "last"),
             term=("TERMINATION_REASON", "last"),
@@ -60,6 +65,8 @@ def load_pure():
         )
         .reset_index()
     )
+    M = [confirmed_upper_bound(x.REQ_MIN, x.ok, x.SMALLEST_FALSE.iloc[-1]) for _, x in search]
+    u.insert(u.columns.get_loc("lt") + 1, "sf", M)
     u["rel"] = pd.to_numeric(u.rel, errors="coerce")
     u["width"] = (u["sf"] - u["lt"]) / u["sf"]
     return u

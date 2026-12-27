@@ -15,7 +15,8 @@ Jensen envelope harmonic <= C_mix <= arithmetic.
 Every cell/mix run is a binary search over REQ_MIN with a pass/fail SLA evaluation, so
 the capacity is never observed directly. The Bayesian model treats it as a latent
 threshold: P(pass | r) = logistic((theta - log r) / s), using every evaluation of every
-run. The frequentist analysis uses the final bracket [LARGEST_TRUE, SMALLEST_FALSE].
+run. The frequentist analysis uses the final bracket [m, M]: m is the exported LARGEST_TRUE and M is rebuilt
+from the verdicts with the two-failure rule of MoST (brackets.py).
 
 Usage:  python analysis/additivity_analysis.py --out <dir>
 Needs:  pandas numpy scipy statsmodels pymc arviz
@@ -34,6 +35,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import MergeAllCsv  # noqa: E402
+from brackets import confirmed_upper_bound  # noqa: E402
 
 MODEL_NAMES = {
     "deepseek-ai_DeepSeek-R1-Distill-Qwen-7B-A40-1gpus": "DeepSeek-R1-Qwen-7B",
@@ -95,7 +97,8 @@ def build_units(d):
     units = []
     for uid, x in d.groupby("unit", sort=False):
         last = x.iloc[-1]
-        lt, sf = last.LARGEST_TRUE, last.SMALLEST_FALSE
+        lt = last.LARGEST_TRUE
+        sf = confirmed_upper_bound(x.REQ_MIN, x.EVALUATION, last.SMALLEST_FALSE)
         lo, hi = (lt, sf) if (pd.notna(lt) and pd.notna(sf) and lt < sf) else (
             min(lt, sf), max(lt, sf)) if pd.notna(lt) and pd.notna(sf) else (lt, lt)
         u = dict(unit=uid, model=last.model, kind=last.kind, is_mix=bool(last.is_mix),
