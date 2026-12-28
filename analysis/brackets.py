@@ -19,11 +19,14 @@ import numpy as np
 RUN_LIMIT = "STOPPED_STAGE2_ITERATION_LIMIT_EXCEEDED"
 
 # Searches left out of the analysis: a server failure interrupted them on 2026-10-07, and they were resumed with an
-# upper bound (64 req/min) that no recorded run supports. They could not be repeated.
+# upper bound (64 req/min; 132 req/min in the third one) that no recorded pair of failures supports. They could not be
+# repeated.
 EXCLUDED = {
     ("google_gemma-7b-A40-1gpus", "Experiment_MIX_MST_2026-10-10_08-46-02",
      "mix_600-1000_1000-1500@0.030303+100-300-e7edaa24"),
     ("meta-llama_Llama-3.1-8B-Instruct-A40-1gpus", "Experiment_MIX_MST_2026-10-09_08-18-02",
+     "mix_1-100_1-100@0.5+600-1000-9c0a5353"),
+    ("meta-llama_Llama-3.1-8B-Instruct-A40-1gpus", "Experiment_MIX_MST_2026-10-09_04-36-25",
      "mix_1-100_1-100@0.5+600-1000-9c0a5353"),
 }
 

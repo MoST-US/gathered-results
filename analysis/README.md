@@ -30,10 +30,10 @@ Browse the results at the published site (`docs/`, see *Publishing* below) or op
 
 | | Result |
 | --- | --- |
-| Combination law | Harmonic: q = −0.96 (95 % CrI −1.02 to −0.88); geometric and arithmetic laws clearly worse |
-| Bias of mixes | −5.0 % on average (90 % CrI −9.7 % to +0.2 %), practically equivalent to 0 within ±10 % |
-| Boundedness | 293 of 299 runs lie between the capacities of their slowest and fastest class |
-| MIT vs MST | Same law and mean bias; individual predictions twice as precise in MIT (90 % band ±14 % vs ±38 %) |
+| Combination law | Harmonic: q = −0.95 (95 % CrI −1.02 to −0.88); geometric and arithmetic laws clearly worse |
+| Bias of mixes | −4.7 % on average (90 % CrI −8.9 % to +0.6 %), practically equivalent to 0 within ±10 % |
+| Boundedness | 292 of 298 runs lie between the capacities of their slowest and fastest class |
+| MIT vs MST | Same law and mean bias; individual predictions twice as precise in MIT (90 % band ±13 % vs ±38 %) |
 | Heaviest class | 600–1000 in / 1000–1500 out breaks additivity, in a model-dependent way |
 | Stability | Repeated runs differ by < 2 %; departures are design-specific, not noise |
 | Burst factor | ≈ 3.5 for every model (pairwise ratios within 3.7 % of 1); 78 % of classes within ±15 %; short answers +11 % |
@@ -107,7 +107,7 @@ q = −0.95 (95 % CrI −1.02 to −0.88).
 - **Rate of the last run**: a search stopped by the limit of 15 runs stores its last run with the rate `LARGEST_TRUE`
   instead of the rate that was sent. `brackets.py` restores it in the 84 searches concerned; the Bayesian models use
   the restored rate too. The raw files are not modified.
-- **Searches left out**: two sustainable mix searches (one of Gemma, one of Llama) that a server failure interrupted
+- **Searches left out**: three sustainable mix searches (one of Gemma, two of Llama) that a server failure interrupted
   on 2026-10-07 and that were resumed with an upper bound no recorded run supports. They are listed in `EXCLUDED`
   (`brackets.py`); the raw files are kept.
 - **Repeated runs** of a design are kept and modelled as runs nested in designs (design effect plus

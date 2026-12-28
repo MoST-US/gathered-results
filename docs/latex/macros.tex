@@ -4,10 +4,10 @@
 % (descriptions live in analysis/macro_docs.py). Percentages are relative differences
 % unless stated; 'design level' means one value per mix design, repeats averaged.
 \providecommand{\xspace}{}
-\newcommand{\scaleNEvaluations}{7{,}926\xspace}                          % number of MoST pass/fail SLA evaluations analysed (all runs, after removing exact copies)
-\newcommand{\scaleNMixRuns}{299\xspace}                                  % number of mix runs (MoST searches on request mixes)
+\newcommand{\scaleNEvaluations}{7{,}916\xspace}                          % number of MoST pass/fail SLA evaluations analysed (all runs, after removing exact copies)
+\newcommand{\scaleNMixRuns}{298\xspace}                                  % number of mix runs (MoST searches on request mixes)
 \newcommand{\scaleNDesigns}{113\xspace}                                  % number of distinct mix designs (model x test x composition); unit of the frequentist tests
-\newcommand{\scaleNRepeatRuns}{269\xspace}                               % number of mix runs that belong to designs measured more than once
+\newcommand{\scaleNRepeatRuns}{268\xspace}                               % number of mix runs that belong to designs measured more than once
 \newcommand{\scaleNRepeatDesigns}{83\xspace}                             % number of mix designs measured more than once (stability check)
 \newcommand{\scaleNDuplicates}{114\xspace}                               % number of byte-identical copies of a run found in the archive and counted once
 \newcommand{\scaleNPureRuns}{360\xspace}                                 % number of pure-class runs (one request class per MoST search)
@@ -21,43 +21,43 @@
 \newcommand{\scaleCalibRsq}{0.97\xspace}                                 % R^2 of the calibration regression on the log scale
 \newcommand{\scaleBiasFreq}{\ensuremath{-}3.0\,\%\xspace}                % mean departure of measured mix capacity from the harmonic prediction, frequentist, designs as units
 \newcommand{\scaleBiasFreqLo}{\ensuremath{-}6.8\,\%\xspace}              % lower bound of the 95 % confidence interval of BiasFreq
-\newcommand{\scaleBiasFreqHi}{+1.0\,\%\xspace}                           % upper bound of the 95 % confidence interval of BiasFreq
+\newcommand{\scaleBiasFreqHi}{+0.9\,\%\xspace}                           % upper bound of the 95 % confidence interval of BiasFreq
 \newcommand{\scaleBiasTostP}{0.0009\xspace}                              % p-value of the TOST equivalence test of the bias against +-10 % (small = practically zero)
 \newcommand{\scaleArithMeanErr}{\ensuremath{-}53\,\%\xspace}             % mean error of the arithmetic-mean law (measured vs predicted mix capacity, design level); negative = overestimates
 \newcommand{\scaleGeomMeanErr}{\ensuremath{-}39\,\%\xspace}              % mean error of the geometric-mean law (design level); negative = overestimates
-\newcommand{\scaleBoundsIn}{293\xspace}                                  % number of mix runs whose capacity lies between their slowest and fastest class
-\newcommand{\scaleBoundsN}{299\xspace}                                   % number of mix runs checked for boundedness
+\newcommand{\scaleBoundsIn}{292\xspace}                                  % number of mix runs whose capacity lies between their slowest and fastest class
+\newcommand{\scaleBoundsN}{298\xspace}                                   % number of mix runs checked for boundedness
 \newcommand{\scaleBoundsShare}{98.0\,\%\xspace}                          % share of mix runs within the capacity range of their classes
 \newcommand{\scaleAboveArith}{0\xspace}                                  % number of mix runs whose capacity exceeds the arithmetic mean of their classes
-\newcommand{\scaleQHatBayes}{\ensuremath{-}0.96\xspace}                  % power-mean exponent q, Bayesian posterior median (free-q model)
+\newcommand{\scaleQHatBayes}{\ensuremath{-}0.95\xspace}                  % power-mean exponent q, Bayesian posterior median (free-q model)
 \newcommand{\scaleQBayesLo}{\ensuremath{-}1.02\xspace}                   % lower bound of the 95 % credible interval of q
 \newcommand{\scaleQBayesHi}{\ensuremath{-}0.88\xspace}                   % upper bound of the 95 % credible interval of q
-\newcommand{\scaleBiasBayes}{\ensuremath{-}5.0\,\%\xspace}               % pooled bias delta_0 of mixes w.r.t. the harmonic law, Bayesian posterior median
-\newcommand{\scaleBiasBayesLo}{\ensuremath{-}9.7\,\%\xspace}             % lower bound of the 90 % credible interval of delta_0
-\newcommand{\scaleBiasBayesHi}{+0.2\,\%\xspace}                          % upper bound of the 90 % credible interval of delta_0
-\newcommand{\scaleBiasBayesPRope}{93\,\%\xspace}                         % posterior probability that |delta_0| < 10 % (region of practical equivalence)
-\newcommand{\scalePredFree}{+1.0\xspace}                                 % out-of-sample log predictive density of the free-q law minus that of the harmonic law (higher = better)
-\newcommand{\scalePredFreeSE}{4.2\xspace}                                % standard error of PredFree
-\newcommand{\scalePredGeom}{\ensuremath{-}272.6\xspace}                  % out-of-sample log predictive density of the geometric law minus that of the harmonic law
-\newcommand{\scalePredGeomSE}{25.5\xspace}                               % standard error of PredGeom
-\newcommand{\scalePredArith}{\ensuremath{-}443.1\xspace}                 % out-of-sample log predictive density of the arithmetic law minus that of the harmonic law
-\newcommand{\scalePredArithSE}{36.4\xspace}                              % standard error of PredArith
+\newcommand{\scaleBiasBayes}{\ensuremath{-}4.7\,\%\xspace}               % pooled bias delta_0 of mixes w.r.t. the harmonic law, Bayesian posterior median
+\newcommand{\scaleBiasBayesLo}{\ensuremath{-}8.9\,\%\xspace}             % lower bound of the 90 % credible interval of delta_0
+\newcommand{\scaleBiasBayesHi}{+0.6\,\%\xspace}                          % upper bound of the 90 % credible interval of delta_0
+\newcommand{\scaleBiasBayesPRope}{96\,\%\xspace}                         % posterior probability that |delta_0| < 10 % (region of practical equivalence)
+\newcommand{\scalePredFree}{+0.5\xspace}                                 % out-of-sample log predictive density of the free-q law minus that of the harmonic law (higher = better)
+\newcommand{\scalePredFreeSE}{3.5\xspace}                                % standard error of PredFree
+\newcommand{\scalePredGeom}{\ensuremath{-}274.6\xspace}                  % out-of-sample log predictive density of the geometric law minus that of the harmonic law
+\newcommand{\scalePredGeomSE}{24.6\xspace}                               % standard error of PredGeom
+\newcommand{\scalePredArith}{\ensuremath{-}452.7\xspace}                 % out-of-sample log predictive density of the arithmetic law minus that of the harmonic law
+\newcommand{\scalePredArithSE}{37.6\xspace}                              % standard error of PredArith
 \newcommand{\scaleSdMixMIT}{6\,\%\xspace}                                % posterior SD of the design effect (departure of a mix design from the harmonic law), MIT (2-minute instantaneous test), as %
-\newcommand{\scaleSdRunMIT}{0.3\,\%\xspace}                              % posterior SD between repeated runs of the same mix design, MIT (2-minute instantaneous test), as %
+\newcommand{\scaleSdRunMIT}{0.4\,\%\xspace}                              % posterior SD between repeated runs of the same mix design, MIT (2-minute instantaneous test), as %
 \newcommand{\scaleSdRepMIT}{0.3\,\%\xspace}                              % posterior SD between repeated runs of the same pure class, MIT (2-minute instantaneous test), as %
-\newcommand{\scaleBandMIT}{\ensuremath{\pm}14\,\%\xspace}                % half-width of the 90 % planning band around the harmonic prediction, MIT (2-minute instantaneous test)
+\newcommand{\scaleBandMIT}{\ensuremath{\pm}13\,\%\xspace}                % half-width of the 90 % planning band around the harmonic prediction, MIT (2-minute instantaneous test)
 \newcommand{\scaleSdMixMST}{21\,\%\xspace}                               % posterior SD of the design effect (departure of a mix design from the harmonic law), MST (30-minute sustainable test), as %
 \newcommand{\scaleSdRunMST}{1.4\,\%\xspace}                              % posterior SD between repeated runs of the same mix design, MST (30-minute sustainable test), as %
 \newcommand{\scaleSdRepMST}{1.9\,\%\xspace}                              % posterior SD between repeated runs of the same pure class, MST (30-minute sustainable test), as %
 \newcommand{\scaleBandMST}{\ensuremath{\pm}38\,\%\xspace}                % half-width of the 90 % planning band around the harmonic prediction, MST (30-minute sustainable test)
-\newcommand{\scaleBiasDeepSeekMIT}{\ensuremath{-}8.8\,\%\xspace}         % Bayesian bias delta of DeepSeek-R1-Distill-Qwen-7B mixes w.r.t. the harmonic law, MIT (2-minute instantaneous test)
-\newcommand{\scaleBiasDeepSeekMST}{\ensuremath{-}3.0\,\%\xspace}         % Bayesian bias delta of DeepSeek-R1-Distill-Qwen-7B mixes w.r.t. the harmonic law, MST (30-minute sustainable test)
+\newcommand{\scaleBiasDeepSeekMIT}{\ensuremath{-}8.5\,\%\xspace}         % Bayesian bias delta of DeepSeek-R1-Distill-Qwen-7B mixes w.r.t. the harmonic law, MIT (2-minute instantaneous test)
+\newcommand{\scaleBiasDeepSeekMST}{\ensuremath{-}2.5\,\%\xspace}         % Bayesian bias delta of DeepSeek-R1-Distill-Qwen-7B mixes w.r.t. the harmonic law, MST (30-minute sustainable test)
 \newcommand{\scaleBiasGemmaMIT}{\ensuremath{-}0.1\,\%\xspace}            % Bayesian bias delta of Gemma-7B mixes w.r.t. the harmonic law, MIT (2-minute instantaneous test)
-\newcommand{\scaleBiasGemmaMST}{\ensuremath{-}3.0\,\%\xspace}            % Bayesian bias delta of Gemma-7B mixes w.r.t. the harmonic law, MST (30-minute sustainable test)
-\newcommand{\scaleBiasLlamaMIT}{\ensuremath{-}7.1\,\%\xspace}            % Bayesian bias delta of Llama-3.1-8B-Instruct mixes w.r.t. the harmonic law, MIT (2-minute instantaneous test)
-\newcommand{\scaleBiasLlamaMST}{\ensuremath{-}7.2\,\%\xspace}            % Bayesian bias delta of Llama-3.1-8B-Instruct mixes w.r.t. the harmonic law, MST (30-minute sustainable test)
+\newcommand{\scaleBiasGemmaMST}{\ensuremath{-}3.1\,\%\xspace}            % Bayesian bias delta of Gemma-7B mixes w.r.t. the harmonic law, MST (30-minute sustainable test)
+\newcommand{\scaleBiasLlamaMIT}{\ensuremath{-}6.9\,\%\xspace}            % Bayesian bias delta of Llama-3.1-8B-Instruct mixes w.r.t. the harmonic law, MIT (2-minute instantaneous test)
+\newcommand{\scaleBiasLlamaMST}{\ensuremath{-}7.0\,\%\xspace}            % Bayesian bias delta of Llama-3.1-8B-Instruct mixes w.r.t. the harmonic law, MST (30-minute sustainable test)
 \newcommand{\scaleBayesDraws}{600\xspace}                                % NUTS draws per chain (4 chains, same number of tuning steps)
-\newcommand{\scaleMaxRhat}{2.54\xspace}                                  % largest split-R-hat over the global parameters of the reported Bayesian models (<1.05 = converged)
+\newcommand{\scaleMaxRhat}{7.25\xspace}                                  % largest split-R-hat over the global parameters of the reported Bayesian models (<1.05 = converged)
 \newcommand{\scaleMaeMIT}{10\,\%\xspace}                                 % mean absolute error of the harmonic prediction per mix design, MIT (2-minute instantaneous test)
 \newcommand{\scaleBiasDesignMIT}{\ensuremath{-}3.1\,\%\xspace}           % mean departure from the harmonic law per mix design, MIT (2-minute instantaneous test)
 \newcommand{\scaleWithinTenMIT}{63\,\%\xspace}                           % share of mix designs predicted within +-10 %, MIT (2-minute instantaneous test)
@@ -68,15 +68,15 @@
 \newcommand{\scaleWithinTenMST}{53\,\%\xspace}                           % share of mix designs predicted within +-10 %, MST (30-minute sustainable test)
 \newcommand{\scaleWithinTenMSTLight}{61\,\%\xspace}                      % share of mix designs without the heaviest class predicted within +-10 %, MST (30-minute sustainable test)
 \newcommand{\scaleWithinTenMSTHeavy}{33\,\%\xspace}                      % share of mix designs with the heaviest class predicted within +-10 %, MST (30-minute sustainable test)
-\newcommand{\scaleMitMstMeanP}{0.547\xspace}                             % p-value (Mann-Whitney) for a difference in mean bias between MIT and MST designs
+\newcommand{\scaleMitMstMeanP}{0.524\xspace}                             % p-value (Mann-Whitney) for a difference in mean bias between MIT and MST designs
 \newcommand{\scaleMitMstLeveneP}{0.001\xspace}                           % p-value (Levene) for a difference in spread of the errors between MIT and MST
-\newcommand{\scaleMitMstAbsP}{0.035\xspace}                              % p-value (Mann-Whitney) for a difference in absolute error between MIT and MST
+\newcommand{\scaleMitMstAbsP}{0.032\xspace}                              % p-value (Mann-Whitney) for a difference in absolute error between MIT and MST
 \newcommand{\scaleMitMstLeveneLightP}{0.011\xspace}                      % Levene p-value for MIT vs MST spread, mixes without the heaviest class only
 \newcommand{\scaleModelEffectP}{0.0001\xspace}                           % ANOVA p-value of the model effect on the departure from additivity (controlling test and heavy class)
 \newcommand{\scaleModelEffectF}{9.8\xspace}                              % ANOVA F statistic of the model effect on the departure from additivity
-\newcommand{\scaleKindEffectP}{0.622\xspace}                             % ANOVA p-value of the test (MIT/MST) effect on the departure from additivity
+\newcommand{\scaleKindEffectP}{0.628\xspace}                             % ANOVA p-value of the test (MIT/MST) effect on the departure from additivity
 \newcommand{\scaleModelEffectLightP}{0.750\xspace}                       % ANOVA p-value of the model effect, mixes without the heaviest class only
-\newcommand{\scaleFamilyKwP}{0.875\xspace}                               % Kruskal-Wallis p-value for differences between mix-design families (equal shares, by cost, 4-5 classes)
+\newcommand{\scaleFamilyKwP}{0.867\xspace}                               % Kruskal-Wallis p-value for differences between mix-design families (equal shares, by cost, 4-5 classes)
 \newcommand{\scaleHeavyDeepSeekMIT}{\ensuremath{-}12\,\%\xspace}         % mean departure from the harmonic law of DeepSeek-R1-Distill-Qwen-7B mix designs containing the heaviest class (600-1000 in, 1000-1500 out), MIT (2-minute instantaneous test)
 \newcommand{\scaleHeavyDeepSeekMST}{\ensuremath{-}8\,\%\xspace}          % mean departure from the harmonic law of DeepSeek-R1-Distill-Qwen-7B mix designs containing the heaviest class (600-1000 in, 1000-1500 out), MST (30-minute sustainable test)
 \newcommand{\scaleHeavyGemmaMIT}{+15\,\%\xspace}                         % mean departure from the harmonic law of Gemma-7B mix designs containing the heaviest class (600-1000 in, 1000-1500 out), MIT (2-minute instantaneous test)
