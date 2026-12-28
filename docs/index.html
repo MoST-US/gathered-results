@@ -33,12 +33,12 @@ ul { margin:0; padding-left:1.2em; color:var(--ink-2); display:grid; gap:4px; } 
 <header>
   <div class="eyebrow">SCALE · replication artifact · additivity and burst factor</div>
   <h1>Can the capacity of LLM request mixes be predicted?</h1>
-  <p class="lede">Analysis of 301 MoST mix runs (114 designs) and 360 pure-class runs on three 7–8 B models served on NVIDIA A40 GPUs. It tests whether SCALE's Capacity Units add up when request classes are mixed, characterises the burst factor MIT / MST, and derives from it the token-bucket parameters that SCALE leaves open.</p>
+  <p class="lede">Analysis of 299 MoST mix runs (113 designs) and 360 pure-class runs on three 7–8 B models served on NVIDIA A40 GPUs. It tests whether SCALE's Capacity Units add up when request classes are mixed, characterises the burst factor MIT / MST, and derives from it the token-bucket parameters that SCALE leaves open.</p>
 </header>
 <div class="stats">
   <div><b>q = −0.96</b><span>estimated combination exponent (harmonic = −1)</span></div>
-  <div><b>−5.5 %</b><span>mean bias of mixes versus the harmonic law</span></div>
-  <div><b>294/301</b><span>runs within the capacity range of their classes</span></div>
+  <div><b>−5.0 %</b><span>mean bias of mixes versus the harmonic law</span></div>
+  <div><b>293/299</b><span>runs within the capacity range of their classes</span></div>
   <div><b>B ≈ 3.5</b><span>median burst factor, practically equal across models</span></div>
   <div><b>b ≈ 5 min</b><span>token-bucket depth, in minutes of refill, that the burst factor implies</span></div>
 </div>
@@ -62,7 +62,7 @@ ul { margin:0; padding-left:1.2em; color:var(--ink-2); display:grid; gap:4px; } 
   <pre>python -m pip install -r analysis/requirements.txt
 python analysis/run_all.py            # full pipeline (Bayesian part takes ~15-30 min)
 python analysis/run_all.py --skip-bayes   # frequentist part only, a few minutes</pre>
-  <p class="note">Built 2026-12-27. All pages work offline: open <code>docs/index.html</code> from the archive.</p>
+  <p class="note">Built 2026-12-28. All pages work offline: open <code>docs/index.html</code> from the archive.</p>
 </section>
 </div>
 </body>

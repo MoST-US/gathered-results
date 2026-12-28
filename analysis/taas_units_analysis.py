@@ -167,7 +167,7 @@ def main():
     # The two off-diagonal corner profiles span the same range of total tokens by construction (601-1,100)
     A, Bp = "1-100_600-1000", "600-1000_1-100"
     pu = pd.read_csv(OUT / "pure_units.csv")
-    reps = pu.groupby(["model", "kind", "IDENTIFIER"])["lt"].agg(lambda x: " ".join(str(int(v)) for v in x))
+    reps = pu.groupby(["model", "kind", "IDENTIFIER"])["lt"].agg(lambda x: " ".join(f"{v:g}" for v in x))
     Pi = P.set_index(["model", "kind", "IDENTIFIER"])
     corner = []
     for mo, k in sorted({(a, b) for a, b, _ in Pi.index}):

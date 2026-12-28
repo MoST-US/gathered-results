@@ -16,6 +16,11 @@ Interpretación del análisis de aditividad y acotabilidad sobre el archivo `MIT
 > está en [`docs/report.html`](../docs/report.html), y los activos para el artículo en LaTeX, en
 > [`latex/`](latex/).
 
+> **Aviso (28-12-2026):** las cifras de este documento son anteriores a la corrección de los límites de las
+> búsquedas y a la exclusión de dos búsquedas interrumpidas (véase *Data processing notes* en
+> [`README.md`](README.md)). Las conclusiones no cambian. Las cifras actuales están en
+> [`latex/macros.tex`](latex/macros.tex) y en [`docs/report.html`](../docs/report.html).
+
 ---
 
 ## 1. La pregunta

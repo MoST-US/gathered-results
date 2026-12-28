@@ -210,7 +210,11 @@ def bayesian(d, units, draws=600, tune=600, chains=4, seed=20261005):
                               ci95=[float(np.exp(v)) for v in q(dd, .95)],
                               p_equiv=float(np.mean(np.abs(dd) < EQUIV))))
     from additivity_analysis import split_rhat
-    return dict(per_model=per_model, cells=res_cells, pairs=pairs,
+    # repeatability of the searches: shift of the threshold between searches of a class, and width of the region
+    # where verdicts are random (both in log units; all pure searches)
+    rep = {name: {k: dict(median=float(np.median(v)), ci90=q(v, .90)) for k, v in
+                  zip(kinds, np.moveaxis(idata.posterior[name].values, -1, 0).reshape(2, -1))} for name in ["sd_rep", "s"]}
+    return dict(per_model=per_model, cells=res_cells, pairs=pairs, repeatability=rep,
                 diagnostics=dict(divergences=div, max_rhat=split_rhat(idata.posterior["mu"].values)))
 
 

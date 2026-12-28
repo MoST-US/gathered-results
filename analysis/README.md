@@ -31,14 +31,14 @@ Browse the results at the published site (`docs/`, see *Publishing* below) or op
 | | Result |
 | --- | --- |
 | Combination law | Harmonic: q = −0.96 (95 % CrI −1.02 to −0.88); geometric and arithmetic laws clearly worse |
-| Bias of mixes | −5.5 % on average (90 % CrI −9.9 % to −1.0 %), practically equivalent to 0 within ±10 % |
-| Boundedness | 294 of 301 runs lie between the capacities of their slowest and fastest class |
-| MIT vs MST | Same law and mean bias; individual predictions twice as precise in MIT (90 % band ±15 % vs ±39 %) |
+| Bias of mixes | −5.0 % on average (90 % CrI −9.7 % to +0.2 %), practically equivalent to 0 within ±10 % |
+| Boundedness | 293 of 299 runs lie between the capacities of their slowest and fastest class |
+| MIT vs MST | Same law and mean bias; individual predictions twice as precise in MIT (90 % band ±14 % vs ±38 %) |
 | Heaviest class | 600–1000 in / 1000–1500 out breaks additivity, in a model-dependent way |
 | Stability | Repeated runs differ by < 2 %; departures are design-specific, not noise |
-| Burst factor | ≈ 3.5 for every model (pairwise ratios within 3.5 % of 1); 77 % of classes within ±15 %; short answers +13 % |
-| Token bucket | Depth ≈ 5 min of refill (4.6 min with the conservative B = 3.29); Θ ≈ 7,300–8,200 units/min; with ρ = 1.2, φ ≤ 77 % |
-| Paper's Table 3 | Its burst values equal 21× the sustained rate; the measured B gives a Basic plan 14 requests per 2 min and a 10-request bucket |
+| Burst factor | ≈ 3.5 for every model (pairwise ratios within 3.7 % of 1); 78 % of classes within ±15 %; short answers +11 % |
+| Token bucket | Depth ≈ 5 min of refill (4.6 min with the conservative B = 3.30); Θ ≈ 7,400–8,400 units/min; with ρ = 1.2, φ ≤ 77 % |
+| Paper's Table 3 | Its burst values equal 21× the sustained rate; the measured B gives a Basic plan 13 requests per 2 min and a 10-request bucket |
 
 The figures quoted in the paper come from `latex/macros.tex`, which is regenerated with the
 results, so text and data cannot drift apart.
@@ -52,7 +52,7 @@ analysis/
 ├── burst_analysis.py           # burst factor B = MIT/MST (frequentist and Bayesian)
 ├── taas_rq_analysis.py         # TAAS article: RQ1 repeatability, RQ2 transfer, RQ3 request-count baseline
 ├── taas_token_costs.py         # TAAS article: output-token and affine baselines of RQ3
-├── brackets.py                 # upper bound of a search, rebuilt with the two-failure rule of MoST
+├── brackets.py                 # bounds of a search rebuilt with the rules of MoST, and searches left out
 ├── latex_export.py             # macros, tables, figures, draft section for the paper
 ├── build_report.py             # statistical report (HTML, interactive)
 ├── build_animations.py         # didactic animations (HTML, English and Spanish)
@@ -89,14 +89,27 @@ The Bayesian part uses NUTS with 4 chains × 600 draws and fixed seeds. Re-runs 
 give the same conclusions; the last digit of some posterior summaries may change. Convergence
 diagnostics are written to `output/run.log` and `output/results.json` (`bayes.diagnostics`).
 
+**Known limitation.** The models of the mixes have more than one mode. Two instantaneous Llama runs failed at
+rates well below those of their repetitions, and the model can read them as a real drop of the capacity or as random verdicts.
+NUTS chains stay in one of the two readings, so the split-R-hat of the effects of those runs is far above 1.05 on some
+platforms, also with the data before the correction of December 2026. The exponent q, the bias and the comparison
+of laws agree between chains. Without those two runs the model with a free exponent converges (R-hat ≤ 1.02) and gives
+q = −0.95 (95 % CrI −1.02 to −0.88).
+
 ### Data processing notes
 
 - Each MoST search run (cell or mix, one experiment folder) is a unit; its capacity is latent and
   observed only through pass/fail verdicts at the probed rates.
-- **Final bracket**: the upper bound of a search is the last rate that failed twice in a row, as in the MoST
-  algorithm. It is rebuilt from the verdicts (`brackets.py`) because the exported `SMALLEST_FALSE` keeps
-  unconfirmed failures in the sustainable searches of pure classes. The Bayesian models use the verdicts
-  directly and do not depend on it.
+- **Final bracket**: the lower bound of a search is the highest rate that passed and the upper bound the last rate
+  that failed twice in a row, as in the MoST algorithm. Both are rebuilt from all the verdicts (`brackets.py`),
+  because the exported `LARGEST_TRUE` and `SMALLEST_FALSE` leave out the last run of most searches, and
+  `SMALLEST_FALSE` keeps unconfirmed failures in the sustainable searches of pure classes.
+- **Rate of the last run**: a search stopped by the limit of 15 runs stores its last run with the rate `LARGEST_TRUE`
+  instead of the rate that was sent. `brackets.py` restores it in the 84 searches concerned; the Bayesian models use
+  the restored rate too. The raw files are not modified.
+- **Searches left out**: two sustainable mix searches (one of Gemma, one of Llama) that a server failure interrupted
+  on 2026-10-07 and that were resumed with an upper bound no recorded run supports. They are listed in `EXCLUDED`
+  (`brackets.py`); the raw files are kept.
 - **Repeated runs** of a design are kept and modelled as runs nested in designs (design effect plus
   run effect); frequentist tests take the design as the unit.
 - **Exact copies**: 114 mix folders are byte-identical copies of another run (same iteration

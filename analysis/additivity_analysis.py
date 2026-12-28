@@ -15,8 +15,9 @@ Jensen envelope harmonic <= C_mix <= arithmetic.
 Every cell/mix run is a binary search over REQ_MIN with a pass/fail SLA evaluation, so
 the capacity is never observed directly. The Bayesian model treats it as a latent
 threshold: P(pass | r) = logistic((theta - log r) / s), using every evaluation of every
-run. The frequentist analysis uses the final bracket [m, M]: m is the exported LARGEST_TRUE and M is rebuilt
-from the verdicts with the two-failure rule of MoST (brackets.py).
+run. The frequentist analysis uses the final bracket [m, M]. Both bounds, and the rate of the last run of the
+searches stopped by the run limit, are rebuilt from the verdicts with the rules of MoST (brackets.py), which also
+lists the searches left out.
 
 Usage:  python analysis/additivity_analysis.py --out <dir>
 Needs:  pandas numpy scipy statsmodels pymc arviz
@@ -35,7 +36,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import MergeAllCsv  # noqa: E402
-from brackets import confirmed_upper_bound  # noqa: E402
+from brackets import EXCLUDED, restore_tested_rates, search_bracket  # noqa: E402
 
 MODEL_NAMES = {
     "deepseek-ai_DeepSeek-R1-Distill-Qwen-7B-A40-1gpus": "DeepSeek-R1-Qwen-7B",
@@ -68,7 +69,13 @@ def load():
     trace = d.groupby("unit").apply(lambda x: tuple(zip(x.DATE, x.REQ_MIN, x.TOTAL_REQUESTS)))
     keep = set(trace[~trace.duplicated()].index)
     d.attrs["duplicate_units"] = int(len(trace) - len(keep))
-    return d[d.unit.isin(keep)].reset_index(drop=True)
+    excluded = {"|".join(x) for x in EXCLUDED}
+    missing = excluded - keep
+    if missing:
+        raise ValueError(f"excluded searches not found: {sorted(missing)}")
+    d.attrs["excluded_units"] = len(excluded)
+    d = d[d.unit.isin(keep - excluded)]
+    return restore_tested_rates(d, "unit")
 
 
 def parse_mix(s):
@@ -97,8 +104,7 @@ def build_units(d):
     units = []
     for uid, x in d.groupby("unit", sort=False):
         last = x.iloc[-1]
-        lt = last.LARGEST_TRUE
-        sf = confirmed_upper_bound(x.REQ_MIN, x.EVALUATION, last.SMALLEST_FALSE)
+        lt, sf = search_bracket(x.REQ_MIN, x.EVALUATION, last.SMALLEST_FALSE)
         lo, hi = (lt, sf) if (pd.notna(lt) and pd.notna(sf) and lt < sf) else (
             min(lt, sf), max(lt, sf)) if pd.notna(lt) and pd.notna(sf) else (lt, lt)
         u = dict(unit=uid, model=last.model, kind=last.kind, is_mix=bool(last.is_mix),
@@ -561,6 +567,7 @@ def main():
     fm.to_csv(out / "mix_frequentist.csv", index=False)
     res = {"freq": freq, "n_rows": len(d), "n_units": len(units),
            "duplicate_units_removed": d.attrs.get("duplicate_units", 0),
+           "excluded_units": d.attrs.get("excluded_units", 0),
            "non_monotone_pure": int((~units[~units.is_mix].monotone).sum()),
            "mix_rows": fm.drop(columns=["mu", "p"]).to_dict("records")}
     import burst_analysis
