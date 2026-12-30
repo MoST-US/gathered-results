@@ -1,7 +1,7 @@
 # Replication package of the SCALE article
 
 Measurements, analysis scripts and results of the article *SCALE: System Capacity Abstraction for
-LLMaaS Engineering*, by Matthew Bwye, Carlos Müller, José Antonio Parejo and Antonio Ruiz-Cortés
+LLMaaS Engineering*, by Matthew Bwye, José Antonio Parejo, Carlos Müller and Antonio Ruiz-Cortés
 (submitted to ACM Transactions on Autonomous and Adaptive Systems).
 
 SCALE turns the capacity of an LLM deployment into a budget and a cost per type of request. The
@@ -17,11 +17,11 @@ article evaluates it with three research questions:
 | Path | What it holds |
 | --- | --- |
 | `MIT_MST_results/` | Measurements: one folder per deployment, experiment, profile or mixture, and iteration. Each iteration has a `results.csv` (summary and verdict); most also have a `results_from_json.csv` (one row per request) |
-| `analysis/` | Scripts, and their results in `analysis/output/` |
+| `analysis/` | Scripts (described in `analysis/README.md`), and their results in `analysis/output/` |
 | `docs/` | Web report of the mixture analysis; open `docs/index.html`, also offline |
 
 The three deployments are DeepSeek-R1-Distill-Qwen-7B, Gemma-7B and Llama-3.1-8B-Instruct, each
-served with vLLM 0.29.0 on one NVIDIA A40 GPU.
+served with vLLM 0.23.0 on one NVIDIA A40 GPU.
 
 | Measured | Amount |
 | --- | --- |
@@ -47,7 +47,7 @@ The files keep the names of earlier work, which differ from those of the article
 ## Reproducing the results
 
 The scripts need Python 3.12 or later. The published results were produced with Python 3.14 and the
-versions in `requirements.txt`. Run from the root of the repository:
+versions in `analysis/requirements.txt`. Run from the root of the repository:
 
 ```bash
 python -m venv .venv
@@ -64,7 +64,7 @@ Keep this order: each script reads files written by the previous ones. They only
 `results.csv` files, not the request-level ones.
 
 For a quick check without the Bayesian model, use `python analysis/run_all.py --skip-bayes`, which
-takes about a minute. It overwrites `output/results.json` without the Bayesian results.
+takes about a minute. It overwrites `analysis/output/results.json` without the Bayesian results.
 
 On Windows, create the virtual environment in a short path, such as `C:\venvs\scale`, because `pip`
 fails on long paths.
@@ -102,7 +102,7 @@ This gives 102 of 112.
 ## Data processing
 
 - **Bounds of a search.** The lower bound is the highest rate that passed. The upper bound is the last
-  rate that failed twice in a row, as in MoST. `brackets.py` rebuilds both from all the verdicts,
+  rate that failed twice in a row, as in MoST. `analysis/brackets.py` rebuilds both from all the verdicts,
   because the exported `LARGEST_TRUE` and `SMALLEST_FALSE` leave out the last run of most searches,
   and `SMALLEST_FALSE` can hold a failure that was not confirmed.
 - **Rate of the last run.** In the 84 searches stopped by the limit of 15 runs, the last run is stored
@@ -126,7 +126,7 @@ on record supports, so their maximum throughput is not reliable. They could not 
 | Llama | Equal parts of 1–100 / 1–100 and 600–1000 / 1000–1500 | `Experiment_MIX_MST_2026-10-09_04-36-25` | 132 req/min |
 
 Profiles are given as input / output tokens. The raw files are kept, and the searches are listed in
-`EXCLUDED` (`brackets.py`). With them, the corrected capacity would cover 104 of 113
+`EXCLUDED` (`analysis/brackets.py`). With them, the corrected capacity would cover 104 of 113
 parameterisations (92 %) instead of 102 of 112 (91 %), and the correction factor of Gemma in the
 sustainable regime would be 0.62 instead of 0.73.
 
@@ -136,14 +136,23 @@ The model does not converge fully. Two instantaneous Llama runs failed far below
 and the model can read them as a drop of the capacity or as random verdicts; each chain keeps one
 reading. The exponent *q* and the order of the laws agree between chains. Without those two runs the
 model with a free exponent converges (R-hat ≤ 1.02) and gives the same exponent. The diagnostics are in
-`output/run.log` and `output/results.json` (`bayes.diagnostics`).
+`analysis/output/run.log` and `analysis/output/results.json` (`bayes.diagnostics`).
 
 ## Repeating the measurements
 
 The load generator, which also runs the MoST searches, is
 [MoST-experiment-environment](https://github.com/MoST-US/MoST-experiment-environment) (Apache 2.0).
 
-1. Serve one of the models with vLLM 0.29.0 on an A40 GPU, with prefix caching off.
+1. Serve one of the models with vLLM 0.23.0 on one A40 GPU. The settings of the article are:
+
+   | Setting | Value |
+   | --- | --- |
+   | `--max-num-seqs` | 128 |
+   | `--gpu-memory-utilization` | 0.95 (servers started until 2026-09-10), 0.90 (from 2026-09-21) |
+   | `--max-model-len` | Gemma 8,192; DeepSeek and Llama 131,072, 32,768 or 16,384, depending on the server |
+   | Data type | bfloat16 (`auto`) |
+   | Prefix caching | on (the vLLM default) |
+
 2. Install the load generator and set its `.env` file, as its README explains. The values of the
    article are:
 
@@ -161,22 +170,22 @@ The load generator, which also runs the MoST searches, is
    mixtures of the article are in the column `label` of `analysis/output/mix_frequentist.csv`.
 4. Run `python experiment_automation.py`.
 
-<!-- TODO (Matthew, 2026-12-30): add the vLLM server settings to step 1: maximum model length, GPU memory
-     fraction, maximum concurrent sequences and data type. -->
-
 ## Other material
 
 These files come from the same measurements, but the article does not use them:
 
-- `INTERPRETACION.md` and the animations in `docs/` explain the composition of capacity in plain
-  language. The figures in `INTERPRETACION.md` are older than the corrections described above.
-- `latex/` holds tables, figures and a draft section on the composition of capacity and on sizing a
-  token bucket from the burst factor.
+- The animations in `docs/` explain the composition of capacity in plain language, in English and
+  Spanish.
+- `analysis/latex/` holds tables, figures and a draft section on the composition of capacity and on
+  sizing a token bucket from the burst factor.
+
+These files, the web report and `analysis/README.md` use the names of earlier work, such as *Capacity
+Units* and *additivity*.
 
 ## Licence
 
-The data are available under the
-[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) licence.
-`vendor/d3.min.js` is part of D3 and keeps its own licence (ISC).
-
-<!-- TODO: once José Antonio agrees, add: "The scripts are available under the Apache License 2.0." -->
+The data and the results are available under the
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) licence
+(`LICENSES/CC-BY-4.0.txt`), and the scripts under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) (`LICENSES/Apache-2.0.txt`).
+`d3.min.js`, in `analysis/vendor/` and `docs/vendor/`, is part of D3 and keeps its own licence (ISC).

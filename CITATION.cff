@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this data or analysis, please cite the SCALE paper and this artifact."
-title: "Replication package for SCALE: System Capacity Abstraction for LLMaaS Engineering: MoST measurements and analysis"
+title: 'Replication package for "SCALE: System Capacity Abstraction for LLMaaS Engineering": MoST measurements and analysis'
 type: dataset
 authors:
   - family-names: Bwye
@@ -11,6 +11,7 @@ authors:
     given-names: Carlos
   - family-names: Ruiz-Cortés
     given-names: Antonio
+license: CC-BY-4.0  # data; the scripts are under Apache-2.0, see README.md
 repository-code: "https://github.com/MoST-US/gathered-results"
 url: "https://most-us.github.io/gathered-results/"
 keywords:

@@ -1,7 +1,8 @@
 {
-  "title": "Replication package for SCALE: System Capacity Abstraction for LLMaaS Engineering: MoST measurements and analysis",
+  "title": "Replication package for \"SCALE: System Capacity Abstraction for LLMaaS Engineering\": MoST measurements and analysis",
   "upload_type": "dataset",
-  "description": "<p>Raw MoST (Measuring of Sustainable Throughput) results for three 7-8B LLMs served on NVIDIA A40 GPUs, together with the analysis code and outputs used in the evaluation of the SCALE paper: frequentist and Bayesian tests of the additivity of Capacity Units under request mixes, and the burst factor MIT/MST of every request class. Includes LaTeX assets (macros, tables, figures, draft section) and a static site (docs/) with an interactive statistical report and didactic animations that works offline.</p>",
+  "description": "<p>Measurements, analysis scripts and results of the article <em>SCALE: System Capacity Abstraction for LLMaaS Engineering</em>. The measurements are MoST (Measuring of Sustainable Throughput) searches on three 7-8B LLMs, each served with vLLM 0.23.0 on one NVIDIA A40 GPU: 60 workload profiles and 79 mixture designs, in a sustainable (30-minute) and an instantaneous (2-minute) regime. The analysis covers the repeatability of the searches, the transfer of the relative costs of the requests between deployments, the prediction of the capacity of a mixture from those of its profiles, and the burst factor. A web report (docs/) works offline. The data are available under CC BY 4.0 and the scripts under the Apache License 2.0; see README.md.</p>",
+  "license": "cc-by-4.0",
   "creators": [
     {"name": "Bwye, Matthew"},
     {"name": "Parejo, José Antonio"},
@@ -12,5 +13,5 @@
   "related_identifiers": [
     {"identifier": "https://github.com/MoST-US/gathered-results", "relation": "isSupplementTo", "scheme": "url"}
   ],
-  "notes": "Run analysis/run_all.py to reproduce; open docs/index.html to browse the results offline."
+  "notes": "README.md explains how to reproduce the results; open docs/index.html to browse them offline."
 }

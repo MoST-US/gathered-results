@@ -7,7 +7,7 @@ Writes
   tables/*.tex               booktabs tables (\\input them inside a table environment)
   figures/*.pdf              vector figures sized for LNCS (12.2 cm text width)
   section_additivity_burst.tex   draft of the evaluation subsections, written with the macros
-  preview.tex                compilable LNCS document that pulls everything together
+  preview.tex                compilable document (article class) that pulls everything together
   derived.json               design-level statistics computed here (also quoted by the macros)
 
 Needs: pandas numpy scipy statsmodels matplotlib
@@ -849,14 +849,13 @@ window length.
 \end{figure}
 """
 
-PREVIEW = r"""\documentclass[runningheads]{llncs}
+PREVIEW = r"""\documentclass{article}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,booktabs,multirow,xspace,amsmath}
 \input{macros}
 \begin{document}
 \title{SCALE -- additivity and burst-factor analysis (preview)}
-\author{Generated assets}
-\institute{analysis/latex}
+\author{Generated assets (analysis/latex)}
 \maketitle
 \section{Evaluation (draft)}
 \input{section_additivity_burst}
